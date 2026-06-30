@@ -1,0 +1,17 @@
+[Unit]
+Description=Telefon Taklif Gunicorn
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/telefon_taklif
+Environment="DJANGO_SETTINGS_MODULE=config.settings.production"
+EnvironmentFile=/opt/telefon_taklif/.env
+ExecStart=/opt/telefon_taklif/venv/bin/gunicorn config.wsgi:application \
+    --config /opt/telefon_taklif/docker/gunicorn/gunicorn.prod.conf.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

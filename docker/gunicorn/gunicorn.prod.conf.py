@@ -1,0 +1,12 @@
+bind = "unix:/run/gunicorn/telefon_taklif.sock"
+workers = 4
+worker_class = "sync"
+timeout = 120
+keepalive = 5
+max_requests = 1000
+max_requests_jitter = 50
+user = "www-data"
+group = "www-data"
+accesslog = "/var/log/telefon_taklif/gunicorn_access.log"
+errorlog = "/var/log/telefon_taklif/gunicorn_error.log"
+capture_output = True
